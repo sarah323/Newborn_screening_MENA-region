@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Sarah Salah">
+<title>Newborn screening across the Arab world</title>
+<meta name="description" content="Interactive map: how many disorders the national newborn screening programmes of the 22 Arab League countries test for, with a guess-first mode, a 1990 to today timeline and sources.">
+<meta property="og:title" content="Newborn screening across the Arab world">
+<meta property="og:description" content="How many disorders each national newborn screening programme tests for, from none to 72.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%236f1d27'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <radialGradient id="blood" cx="48%" cy="46%" r="54%">
+      <stop offset="0" stop-color="#8e2c39"/>
+      <stop offset="0.62" stop-color="#76202c"/>
+      <stop offset="0.9" stop-color="#5d1620"/>
+      <stop offset="1" stop-color="#4b0f18"/>
+    </radialGradient>
+    <filter id="rough" x="-15%" y="-15%" width="130%" height="130%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.028" numOctaves="2" seed="11" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="10" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+</svg>
+
+<div id="stage" class="intro">
+  <header id="head">
+    <div>
+      <h1>Newborn screening across the Arab world</h1>
+      <p id="sub"></p>
+    </div>
+    <div class="tools" role="toolbar" aria-label="Slide controls">
+      <div class="seg" role="group" aria-label="Mode">
+        <button class="btn" id="mGuess" aria-pressed="true">Guess first</button>
+        <button class="btn" id="mAns" aria-pressed="false">Answers</button>
+      </div>
+      <button class="btn" id="bTl" aria-pressed="false">Timeline</button>
+      <button class="btn" id="bTb" aria-pressed="false">Table</button>
+      <button class="btn icon" id="bFs" title="Full screen (F)" aria-label="Full screen"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+  </header>
+
+  <svg id="map" viewBox="0 0 1236 932" role="group" aria-label="Map of the 22 Arab League countries; select a country to see its newborn screening panel">
+    <defs>
+      <filter id="lift" x="-10%" y="-10%" width="120%" height="120%">
+        <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#17202a" flood-opacity=".28"/>
+      </filter>
+    </defs>
+    <rect class="sea" width="1236" height="932"/>
+    <path class="landbase" d=""/>
+    <g id="ctx"></g>
+    <g id="focus"></g>
+    <g id="leaders"></g>
+    <g id="labels"></g>
+    <g id="pulses"></g>
+    <g class="legend" id="legend" transform="translate(40 690)"></g>
+  </svg>
+
+  <p id="byline"><b>Sarah Salah</b>, Assistant Lecturer of Medical Biochemistry <a href="mailto:s_salaheldeen20@alexmed.edu.eg">s_salaheldeen20@alexmed.edu.eg</a></p>
+
+  <aside id="panel" aria-live="polite"></aside>
+  <div id="tip" role="status"></div>
+</div>
+
+<div id="rotate" role="note">Turn your phone sideways, or open this page on a computer, to see the whole slide.</div>
+<noscript><p style="position:fixed;inset:0;margin:0;padding:40px;background:#f7f7f4;font:20px/1.4 system-ui,sans-serif">This interactive slide needs JavaScript.</p></noscript>
+
+<script src="js/data.js"></script>
+<script src="js/geometry.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
